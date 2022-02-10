@@ -1,0 +1,1 @@
+To secure SSH from remote root access on Centos, you would have to go into the vi /etc/ssh/sshd_config file and change the PermitRootLogin from yes to no. Once done, save file and restart the service through systemctl restart sshd.
