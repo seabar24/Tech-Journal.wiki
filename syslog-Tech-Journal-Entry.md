@@ -1,4 +1,14 @@
+1/16/2023
+
 rsyslog allows for logging to occur on the log01 server and to see logs of clients on the server. The configuration involves allowing port 514/udp and 514/tcp traffic to be allowed through the server's firewall. The command would be: firewall-cmd --permanent --add-port=514/udp and a separate one for tcp. Then reload the firewall with firewall-cmd --reload. Next, make sure rsyslog is is on the server, else use the command: yum install rsyslog. Once it's installed start it with systemctl start rsyslog, systemctl enable rsyslog to create a file path, and check the status with systemctl status rsyslog. Go into the file path of rsyslog, cd /etc/rsyslog.conf. nano or vi into the config file and uncomment module(load="imudp") # needs to be done just once input(type="imudp" port="514") for UDP syslog reception as well as uncommenting the same lines under the TCP syslop reception. Restart the service and check to see change with the command: netstat -tupan | grep 514. 
 
 To add a syslog client, switch over the client server: web01 in this case. Make sure rsyslog is downloaded on the client server. Then go into the file path using the command: cd /etc/rsyslog.d and make a new file under nano or vi named sec350.conf.
 Type in the file user.notice @172.16.50.5. Save and quit file. The commands mean the following: user=syslog facility; notice=syslog priority; @=UDP, @@ means TCP, so we are only going to send UDP; 172.16.50.5=Remote Syslog Server. To test if the rsyslog client was success, use the command: tail -f /var/log/messages on the logging server and on rsyslog client server use the command: logger -t test ________. Fill in the blank with whatever message you want to show up on the log. From the logging server tail the /var/log/messages and you should see the message from the client server. 
+
+1/24/2023
+
+To use ssh keybased authentication you would go into the command terminals and first generate the ssh keys with the command **sudo ssh-keygen**. Next is to copy over the ssh id to the desired server you want to ssh into. Use the command ssh-copy-id remoteuser@remoteserver and enter the password for the remote server you are sshing into. 
+
+To log authpriv messages on linux systems you go into the client's server and add the lines to the rsyslog conf file authpriv.* @172.16.50.5. This will allow for authpriv messages on the log server in cases such as failed login to the client server occur. 
+
+A drop-in file for the logging server was put within /etc/rsyslog.d/. Before adding the file, make sure to comment out the lines module(load="imudp") # needs to be done just once input(type="imudp" port="514") for UDP and TCP in /etc/rsyslog.conf. Once that is done, go into /etc/rsyslog.d and use wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf to download it. This allows for dynamic changes for files to be added based off hostname, date, and time. 
