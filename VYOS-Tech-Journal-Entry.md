@@ -13,7 +13,7 @@ Then there is the command to allow DMZ to use NAT to reach the WAN. The commands
 
 This allows all on traffic from the DMZ to be able to reach the WAN through NAT. Afterwards, DNS Forwarding can be allowed from the DMZ on the firewall using the commands:
 **configure**
-**set service dns forwarding listen-address 172.16.50.2 **
+**set service dns forwarding listen-address 172.16.50.2**
 **set service dns forwarding allow-from 172.16.50.0/29**
 **set service dns forwarding system**
 **commit**
