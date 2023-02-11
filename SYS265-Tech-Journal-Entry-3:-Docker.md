@@ -7,5 +7,7 @@ First you add a user with the command: **sudo adduser _user_**. Then you add the
 Some of the commonly used Docker commands were: 
 
 **docker version** - checks which version of docker is used in both the client and server.
+
 **docker run** - will run a command within its library, but if it doesn't exist will pull from the Docker library online.
+
 **docker ps** - will check what image it currently has in stock with the name, version, and port it uses. 
