@@ -1,0 +1,2 @@
+# Netplan Configuration
+For configuration, you will use net plan. Use the command netplan generate. From there edit the file from the path /etc/netplan/00-installer-config.yaml. Enter under ethernets, ens160: and add the nested within ens160. addresses: [_ipaddress/cidrnotation_], gateway4: _defaultgateway_ nameservers:. Nested within nameservers, addresses: [_dnsaddress_]. Save and exit. Type in **netplan apply**. Then add the hostname within the file /etc/hostname and edit the file /etc/hosts with 127.0.1.1 hostname. Finally, reboot the server to have the changes apply.
