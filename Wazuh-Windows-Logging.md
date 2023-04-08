@@ -3,7 +3,7 @@ In order to allow WKS01 to join the domain, there need to be a number of firewal
 
 ![image](https://user-images.githubusercontent.com/71162295/230745961-8cfa29e7-d864-4d55-88f0-7ab25de89460.png)
 
-You can use this site as a source for what each opening of the port is for: https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/config-firewall-for-ad-domains-and-trusts. This essential to get the communication between the Domain on mgmt02 and the domain join wks01. From there, it's pretty standard setup for joining a domain.
+You can use this site as a source for what each opening of the port is for: https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/config-firewall-for-ad-domains-and-trusts. This is essential to get the communication between the Domain on mgmt02 and the Domain join wks01. From there, it's pretty standard setup for joining a domain.
 ## Wazuh Agent Deployment on Windows
 For deploying a Wazuh Agent on Windows, there is a little more involvement to getting the .msi install on the Windows box. I ran into an issue where it wouldn't run the NET START WazuhSvc command; which I found out was because when inputting the .msi package commands, I didn't input the right package name. Though I ended up setting up OpenSSH.Server on my WKS01 to directly SCP the install from mgmt01 and then run the command again with wazuh-agent-4.3.10-1.msi instead of wazuh-agent-4.3.10.msi.
 
