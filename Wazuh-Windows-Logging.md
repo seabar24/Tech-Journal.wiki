@@ -9,4 +9,10 @@ For deploying a Wazuh Agent on Windows, there is a little more involvement to ge
 
 I sort of cheated when it came to installing the package on mgmt02. I ended up switching my mgmt02 to the LAN network, setting up DHCP to give it an IP Address, and doing an Invoke-WebRequest in elevated powershell as well as setting the appropriate queries for the .msi file with the WAZUH_MANAGER. Once it showed up on my Wazuh manager site, I switched back to the MGMT network and it's original IPv4 setup and it updated on the Wazuh Manager to reflect those changes. It still works appropriately when an event takes place on mgmt02.  
 
+
 `https://github.com/wazuh/wazuh/issues/13092 <-- Great Link if NET START WazuhSvc isn't working and Wazuh is showing the agent as disconnected.`
+Essentially, you would go inside of the ossec.conf file, and make sure it looked like this:
+
+![image](https://user-images.githubusercontent.com/71162295/232560568-d63392cf-1cf5-4ad4-9190-9b9aa7812dd1.png)
+
+Then try `NET START WazuhSvc`.
